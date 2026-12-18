@@ -1,5 +1,44 @@
 window.STAR_ARTICLES = [
   {
+    "id": "india-eu-us-trade-deals",
+    "date": "2026-12-18",
+    "title": "India–EU and India–U.S. Trade Deals: Different Tracks, Shared Opportunities",
+    "dek": "India's trade agreements with the European Union and the United States reflect contrasting approaches to economic diplomacy. While the EU FTA offers a comprehensive long-term framework, the interim U.S. arrangement presents immediate opportunities alongside concerns over transparency and policy uncertainty.",
+    "papers": [
+      "GS2",
+      "GS3"
+    ],
+    "subject": "International Relations & Economy",
+    "tags": [
+      "India-EU Relations",
+      "India-US Relations",
+      "Free Trade Agreements",
+      "International Trade",
+      "Export Competitiveness",
+      "Trade Policy"
+    ],
+    "source": "STAR Editorial Desk",
+    "readMins": 6,
+    "featured": false,
+    "sample": false,
+    "status": "draft",
+    "prelims": [
+      "The India–EU FTA described in the article comprises 20 chapters.",
+      "India–EU FTA negotiations restarted in 2022.",
+      "The EU agreement is expected to be implemented by mid-2027, according to the article.",
+      "Rules of Origin determine the national source of a product for trade purposes.",
+      "Non-tariff barriers include technical standards, licensing requirements and regulatory restrictions.",
+      "Comparative advantage is based on relative opportunity costs.",
+      "Intellectual Property Rights (IPR) protect creations of the human intellect."
+    ],
+    "mains": [
+      "India's recent trade engagements with the European Union and the United States reflect different approaches to economic diplomacy. Discuss their opportunities and challenges. (15 marks)",
+      "Free Trade Agreements alone cannot ensure export competitiveness. Examine the domestic structural constraints affecting India's export performance. (15 marks)",
+      "Discuss the significance of non-tariff barriers and Rules of Origin in shaping India's international trade relations. (10 marks)"
+    ],
+    "body": "<p>India's recent trade engagements with the <strong>European Union (EU) and the United States (U.S.)</strong> reflect two distinct approaches to global economic integration. While the EU agreement represents a comprehensive, long-term trade partnership, the U.S. arrangement remains an interim mechanism largely focused on tariffs.</p><h2>1. India–EU FTA vs India–U.S. Trade Arrangement</h2><table><thead><tr><th>Dimension</th><th>India–EU FTA</th><th>India–U.S. Arrangement</th></tr></thead><tbody><tr><td>Nature</td><td>Comprehensive Free Trade Agreement</td><td>Substantially concluded interim agreement</td></tr><tr><td>Scope</td><td>Goods, services and regulatory issues</td><td>Primarily focused on tariffs</td></tr><tr><td>Structure</td><td>20 chapters with multiple annexes and accompanying agreements</td><td>Limited interim framework</td></tr><tr><td>Negotiations</td><td>Progressed steadily after restarting in 2022</td><td>Marked by fluctuations in bilateral trade relations</td></tr><tr><td>Long-term outlook</td><td>Comprehensive institutional partnership</td><td>Larger Bilateral Trade Agreement remains under negotiation</td></tr></tbody></table><p><strong>Key distinction:</strong> The EU agreement provides a comprehensive institutional framework, whereas the U.S. arrangement is currently more limited and transitional.</p><h2>2. Opportunities arising from the trade agreements</h2><h3>(a) Enhanced export competitiveness</h3><ul><li><strong>EU market access:</strong> The agreement could place Indian exporters on an equal footing with, or give them an advantage over, competitors in the European market.</li><li><strong>U.S. market advantage:</strong> India has negotiated a <em>sustained comparative advantage</em>, potentially preserving its relative competitiveness even if U.S. tariff policies change.</li><li><strong>Export diversification:</strong> Greater access to two major markets can expand opportunities for Indian goods and services.</li></ul><h3>(b) Addressing non-tariff barriers</h3><ul><li>The EU agreement contains provisions to address emerging <strong>non-tariff barriers</strong>.</li><li>This can help Indian exporters deal with regulatory obstacles beyond customs duties.</li><li>A comprehensive trade framework can improve predictability and reduce trade-related uncertainty.</li></ul><h3>(c) Deeper economic integration</h3><ul><li>The EU FTA covers trade in goods and services, Rules of Origin, Intellectual Property Rights (IPR) and dispute settlement.</li><li>Such provisions can strengthen institutional cooperation and provide a more predictable environment for businesses.</li></ul><h2>3. Challenges and concerns</h2><h3>(a) Uncertainty in India–U.S. trade relations</h3><ul><li>Frequent changes in U.S. trade policy create uncertainty for Indian exporters.</li><li>The interim arrangement does not provide the same degree of long-term clarity as a comprehensive FTA.</li><li>The larger India–U.S. Bilateral Trade Agreement may take considerably longer to materialise.</li></ul><h3>(b) Lack of transparency</h3><ul><li>The government has not disclosed the full details of concessions made under the U.S. arrangement.</li><li>Greater transparency is necessary to assess the agreement's implications for domestic industries and national economic interests.</li></ul><h3>(c) Domestic supply-side constraints</h3><ul><li><strong>Land:</strong> Difficulties in land availability and acquisition.</li><li><strong>Labour:</strong> Labour-related constraints and productivity concerns.</li><li><strong>Infrastructure:</strong> Need for reliable access to water and electricity.</li><li><strong>Quality standards:</strong> Indian companies must meet international quality and regulatory requirements.</li></ul><h2>4. Way Forward</h2><ul><li><strong>Improve domestic competitiveness:</strong> Address land, labour, water and electricity constraints affecting industrial production.</li><li><strong>Upgrade quality standards:</strong> Strengthen quality control, certification and compliance with international standards.</li><li><strong>Ensure transparency:</strong> Disclose the implications and concessions associated with trade agreements.</li><li><strong>Strengthen trade diplomacy:</strong> Pursue stable, predictable and mutually beneficial trade partnerships.</li><li><strong>Support exporters:</strong> Improve trade facilitation, logistics infrastructure and awareness of foreign-market regulations.</li><li><strong>Promote cooperative federalism:</strong> Encourage States to improve their investment climate and export-oriented infrastructure.</li></ul><h2>Conclusion</h2><p>Trade agreements can open doors, but <strong>domestic competitiveness determines whether India can walk through them</strong>. India must move beyond negotiating market access towards strengthening its manufacturing ecosystem, improving quality standards and building globally competitive enterprises.</p><h2>Value Addition</h2><ul><li><strong>Free Trade Agreement (FTA):</strong> An agreement between countries to reduce or eliminate trade barriers and facilitate economic exchange.</li><li><strong>Rules of Origin:</strong> Criteria used to determine the national source of a product for trade purposes.</li><li><strong>Non-Tariff Barriers:</strong> Trade restrictions other than customs duties, such as technical standards, licensing requirements and regulatory conditions.</li><li><strong>Comparative Advantage:</strong> The ability of a country to produce a good or service at a lower opportunity cost than another country.</li><li><strong>Dispute Settlement:</strong> Institutional mechanisms for resolving disagreements arising from the interpretation or implementation of trade agreements.</li></ul><h2>Probable UPSC Mains Questions</h2><ol><li>India's recent trade engagements with the European Union and the United States reflect different approaches to economic diplomacy. Discuss their opportunities and challenges. <strong>(15 marks)</strong></li><li>Free Trade Agreements alone cannot ensure export competitiveness. Examine the domestic structural constraints affecting India's export performance. <strong>(15 marks)</strong></li><li>Discuss the significance of non-tariff barriers and Rules of Origin in shaping India's international trade relations. <strong>(10 marks)</strong></li></ol>"
+  },
+  {
     "id": "migration-policy-must-put-people-first",
     "date": "2026-12-18",
     "title": "Migration Policy Must Put People First",
