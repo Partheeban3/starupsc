@@ -17,7 +17,7 @@ window.STAR_ARTICLES = [
       "Export Competitiveness",
       "Trade Policy"
     ],
-    "source": "STAR Editorial Desk",
+    "source": "The Hindu",
     "readMins": 6,
     "featured": false,
     "sample": false,
