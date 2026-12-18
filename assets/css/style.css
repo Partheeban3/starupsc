@@ -42,3 +42,10 @@ body{font-size:17px;line-height:1.7}
 .header .brand-tag{font-size:11px}
 .header .search-btn,.header .menu-btn{font-size:15px}
 .header .mobile-nav a{font-size:14px}
+
+/* Date and archive filters */
+.date-filter,.filter-row{display:flex;align-items:center;gap:12px;margin:0 0 24px}
+.date-filter label,.filter-row label{font-size:15px;font-weight:600;color:var(--navy);white-space:nowrap}
+.date-filter select,.filter-row select{min-width:220px;border:1px solid #dce2e9;background:#fff;padding:11px 14px;border-radius:7px;color:#34445a;font:inherit;font-size:15px}
+.month-group{padding:12px 0 24px}
+@media(max-width:700px){.date-filter,.filter-row{align-items:stretch;flex-direction:column;gap:7px}.date-filter select,.filter-row select{width:100%;min-width:0}}
