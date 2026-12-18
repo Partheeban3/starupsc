@@ -113,7 +113,7 @@ $("#aiGenerate").onclick=async()=>{
   if(!response.ok)throw Error(result.error?.message||"Gemini API request failed ("+response.status+"). Check the API key, model access and quota.");
   const candidate=result.candidates?.[0], raw=candidate?.content?.parts?.map(p=>p.text||"").join("").trim();
   if(!raw)throw Error(candidate?.finishReason==="SAFETY"?"Google blocked this response for safety reasons. Try another article.":"Gemini returned an empty response. Please try again.");
-  let data;try{data=JSON.parse(raw.replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,""))}catch{throw Error(candidate?.finishReason==="MAX_TOKENS"?"The generated notes exceeded the response limit. Try a shorter article.":"Gemini returned an incomplete response. Try again with a shorter article.")};
+  let data;try{data=JSON.parse(raw)}catch{throw Error(candidate?.finishReason==="MAX_TOKENS"?"The generated notes exceeded the response limit. Try a shorter article.":"Gemini returned an incomplete response. Try again with a shorter article.")};
   for(const k of ["title","id","subject","dek","body"])if(!data[k])throw Error("Generated notes are missing the required field: "+k);
   fillAI(data);say($("#aiMsg"),"Notes generated. Review the title, date, GS mapping, content and questions below, then save as a draft or publish.");
  }catch(err){if(err.name==="AbortError")say($("#aiMsg"),"This request timed out after two minutes. Try a shorter article and generate again.",true);else say($("#aiMsg"),err.message||"Something went wrong while contacting Gemini. Please try again.",true)}
