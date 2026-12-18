@@ -22,6 +22,13 @@
 <div id="aiMsg" class="message hidden"></div>
 <p class="hint">Get a key from <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener" style="color:#8a672f;text-decoration:underline">Google AI Studio</a>. The key is sent directly from your browser to Google to generate notes; it is never saved in STAR or committed to GitHub.</p>
 </section>
+<section class="panel" style="margin:0 0 18px;background:#f7f9fc;border-color:#dce4ee">
+<div class="eyebrow">ONE-PASTE PUBLISHING</div><h2 style="font:700 21px 'Playfair Display';margin:6px 0">Import complete STAR article</h2>
+<p style="margin:0 0 12px;font-size:13px">Copy the single JSON article package from ChatGPT, paste it here once, and click Import. All article fields will be filled automatically.</p>
+<div class="field"><label>Complete article package</label><textarea id="articlePackage" rows="8" style="font:12px ui-monospace,monospace" placeholder='Paste the complete JSON package here…'></textarea></div>
+<div class="actions"><button id="importPackage" class="btn gold" type="button">↓ Import into editor</button><button id="clearPackage" class="btn ghost" type="button">Clear</button></div>
+<div id="importMsg" class="message hidden"></div>
+</section>
 <form id="form"><div class="grid">
 <div class="field"><label>Title *</label><input name="title" required></div><div class="field"><label>URL ID *</label><input name="id" required placeholder="india-water-security"></div>
 <div class="field"><label>Date *</label><input name="date" type="date" required></div><div class="field"><label>Subject *</label><input name="subject" required></div>
@@ -94,6 +101,21 @@ If the source does not provide a publication date, use today's date: ${new Date(
 
 NEWSPAPER ARTICLE:
 ${article}`;
+function importArticlePackage(){
+ const raw=$("#articlePackage").value.trim();
+ if(!raw){say($("#importMsg"),"Paste the complete article package first.",true);return}
+ try{
+  const cleaned=raw.replace(/^\uFEFF/,"").replace(/^```(?:json)?\s*/i,"").replace(/\s*```$/,"");
+  const data=JSON.parse(cleaned);
+  const required=["title","id","subject","dek","body"];
+  for(const k of required)if(!data[k])throw Error("The package is missing: "+k);
+  fillAI(data);
+  say($("#importMsg"),"Article imported successfully. All fields are filled below. Review and click Save to GitHub.");
+  $("#articlePackage").value="";
+ }catch(err){say($("#importMsg"),"Could not import this package: "+err.message+". Make sure you copied the complete JSON package.",true)}
+}
+$("#importPackage").onclick=importArticlePackage;
+$("#clearPackage").onclick=()=>{$("#articlePackage").value="";$("#importMsg").classList.add("hidden")};
 function fillAI(data){
  const f=$("#form"), set=(k,v)=>{if(f.elements[k]!==undefined&&v!==undefined&&v!==null)f.elements[k].value=v};
  set("title",data.title);set("id",data.id);set("date",data.date||new Date().toISOString().slice(0,10));set("subject",data.subject);set("dek",data.dek);set("papers",Array.isArray(data.papers)?data.papers.join(", "):data.papers);set("tags",Array.isArray(data.tags)?data.tags.join(", "):data.tags);set("readMins",data.readMins||6);set("body",data.body);set("prelims",Array.isArray(data.prelims)?data.prelims.join("\n"):data.prelims);set("mains",Array.isArray(data.mains)?data.mains.join("\n"):data.mains);
