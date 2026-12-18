@@ -1,0 +1,9 @@
+{
+  "name": "starupsc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/identity": "2.0.1"
+  }
+}
