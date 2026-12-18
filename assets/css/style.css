@@ -61,3 +61,5 @@ body{font-size:17px;line-height:1.7}
 .reader-body ul,.reader-body ol{padding-left:26px;margin:10px 0 20px}
 .reader-dek{font-size:19px;line-height:1.75}
 @media(max-width:700px){.reader-body{font-size:16px;line-height:1.85}.reader-body p,.reader-body li,.reader-body td,.reader-body th{font-size:16px;line-height:1.8}.reader-body h2{font-size:23px}.reader-body h3{font-size:19px}.reader-dek{font-size:17px}}
+
+.article-divider{height:1px;width:100%;margin:28px 0 30px;background:linear-gradient(90deg,transparent,#c99b52 12%,#e3e7ec 50%,#c99b52 88%,transparent)}
