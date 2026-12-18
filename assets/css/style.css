@@ -63,3 +63,11 @@ body{font-size:17px;line-height:1.7}
 @media(max-width:700px){.reader-body{font-size:16px;line-height:1.85}.reader-body p,.reader-body li,.reader-body td,.reader-body th{font-size:16px;line-height:1.8}.reader-body h2{font-size:23px}.reader-body h3{font-size:19px}.reader-dek{font-size:17px}}
 
 .article-divider{height:1px;width:100%;margin:28px 0 30px;background:linear-gradient(90deg,transparent,#c99b52 12%,#e3e7ec 50%,#c99b52 88%,transparent)}
+
+/* Clear grid lines and row separation for tables inside articles. */
+.reader-body table{width:100%;border-collapse:collapse;border:1px solid #d9dee6;margin:22px 0 28px;background:#fff;font-size:16px}
+.reader-body thead th{background:#17263d;color:#fff;font-weight:700;text-align:left;border:1px solid #34445a;padding:12px 14px}
+.reader-body tbody td{border:1px solid #d9dee6;padding:11px 14px;vertical-align:top}
+.reader-body tbody tr:nth-child(even){background:#f6f8fa}
+.reader-body tbody tr:hover{background:#f1f4f7}
+@media(max-width:700px){.reader-body table{font-size:14px}.reader-body thead th,.reader-body tbody td{padding:9px 10px}}
