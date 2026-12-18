@@ -1,5 +1,5 @@
 (()=>{
-const articles=window.STAR_ARTICLES||[],mcqs=window.STAR_MCQS||[],mains=window.STAR_MAINS||[];
+const articles=(window.STAR_ARTICLES||[]).filter(a=>a.status!=="draft"),mcqs=window.STAR_MCQS||[],mains=window.STAR_MAINS||[];
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const path=location.pathname.replace(/\/$/,"")||"/";
 const nav=[["Home","/"],["Daily","/daily/"],["Monthly","/monthly/"],["GS Papers","/gs/"],["Prelims","/prelims/"],["Mains","/mains/"]];
