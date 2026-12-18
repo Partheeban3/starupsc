@@ -103,18 +103,21 @@ $("#aiGenerate").onclick=async()=>{
  const key=$("#aiKey").value.trim(), source=$("#aiSource").value.trim(), btn=$("#aiGenerate");
  if(!key){say($("#aiMsg"),"Add your Gemini API key first. You can create one in Google AI Studio.",true);return}
  if(source.length<100){say($("#aiMsg"),"Paste the full article (at least 100 characters) before generating.",true);return}
- btn.disabled=true;btn.textContent="Generating notes…";say($("#aiMsg"),"Reading the article and preparing structured UPSC notes. This may take a little while.");
+ btn.disabled=true;btn.textContent="Generating notes…";say($("#aiMsg"),"Connecting to Gemini… Please keep this page open.");
+ const controller=new AbortController();
+ const timeout=setTimeout(()=>controller.abort(),120000);
+ const progress=setTimeout(()=>say($("#aiMsg"),"Gemini is still preparing your notes. Long articles can take up to two minutes…"),20000);
  try{
-  const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{role:"user",parts:[{text:aiPrompt(source)}]}],generationConfig:{temperature:0.25,maxOutputTokens:8192,responseMimeType:"application/json"}})});
+  const response=await fetch("https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},signal:controller.signal,body:JSON.stringify({contents:[{role:"user",parts:[{text:aiPrompt(source)}]}],generationConfig:{temperature:0.25,maxOutputTokens:8192,responseMimeType:"application/json"}})});
   const result=await response.json();
-  if(!response.ok)throw Error(result.error?.message||"Gemini API request failed ("+response.status+"). Check your API key and quota.");
-  const raw=result.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join("").trim();
-  if(!raw)throw Error("The AI returned an empty response. Try again with a shorter article.");
-  let data;try{data=JSON.parse(raw.replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,""))}catch{throw Error("The AI response was not valid JSON. Please try again.")};
+  if(!response.ok)throw Error(result.error?.message||"Gemini API request failed ("+response.status+"). Check the API key, model access and quota.");
+  const candidate=result.candidates?.[0], raw=candidate?.content?.parts?.map(p=>p.text||"").join("").trim();
+  if(!raw)throw Error(candidate?.finishReason==="SAFETY"?"Google blocked this response for safety reasons. Try another article.":"Gemini returned an empty response. Please try again.");
+  let data;try{data=JSON.parse(raw.replace(/^\`\`\`(?:json)?\s*/i,"").replace(/\s*\`\`\`$/,""))}catch{throw Error(candidate?.finishReason==="MAX_TOKENS"?"The generated notes exceeded the response limit. Try a shorter article.":"Gemini returned an incomplete response. Try again with a shorter article.")};
   for(const k of ["title","id","subject","dek","body"])if(!data[k])throw Error("Generated notes are missing the required field: "+k);
   fillAI(data);say($("#aiMsg"),"Notes generated. Review the title, date, GS mapping, content and questions below, then save as a draft or publish.");
- }catch(err){say($("#aiMsg"),err.message,true)}
- finally{btn.disabled=false;btn.textContent="✦ Generate UPSC Notes"}
+ }catch(err){if(err.name==="AbortError")say($("#aiMsg"),"This request timed out after two minutes. Try a shorter article and generate again.",true);else say($("#aiMsg"),err.message||"Something went wrong while contacting Gemini. Please try again.",true)}
+ finally{clearTimeout(timeout);clearTimeout(progress);btn.disabled=false;btn.textContent="✦ Generate UPSC Notes"}
 };
 $("#aiClear").onclick=()=>{$("#aiSource").value="";$("#aiMsg").classList.add("hidden")};
 $("#form").onsubmit=async e=>{e.preventDefault();const f=e.currentTarget,fd=new FormData(f);const a={id:String(fd.get("id")).trim().toLowerCase().replace(/[^a-z0-9-]+/g,"-"),date:fd.get("date"),title:fd.get("title").trim(),dek:fd.get("dek").trim(),papers:String(fd.get("papers")).split(",").map(x=>x.trim().toUpperCase()).filter(Boolean),subject:fd.get("subject").trim(),tags:String(fd.get("tags")||"").split(",").map(x=>x.trim()).filter(Boolean),source:fd.get("source")||"STAR Editorial Desk",readMins:Number(fd.get("readMins"))||6,featured:f.elements.featured.checked,sample:false,status:fd.get("status"),prelims:lines(fd.get("prelims")),mains:lines(fd.get("mains")),body:fd.get("body")};const next=articles.filter(x=>x.id!==editing);if(next.some(x=>x.id===a.id)){say($("#notice"),"That article ID already exists. Choose a unique ID.",true);return}next.unshift(a);await commit(next,editing?"Update STAR article: "+a.title:"Create STAR article: "+a.title)};
