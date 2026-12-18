@@ -15,7 +15,7 @@ function json(data, status = 200) {
 async function requireAdmin() {
   const user = await getUser();
   if (!user) return { error: json({ error: "Please sign in to the STAR admin account." }, 401) };
-  const allowed = (process.env.CMS_ADMIN_EMAIL || "").trim().toLowerCase();
+  const allowed = (process.env.CMS_ADMIN_EMAIL || "prthbnntsh8@gmail.com").trim().toLowerCase();
   if (!allowed) return { error: json({ error: "CMS_ADMIN_EMAIL is not configured in Netlify." }, 503) };
   if ((user.email || "").toLowerCase() !== allowed) {
     return { error: json({ error: "This account is not authorised to manage STAR articles." }, 403) };
