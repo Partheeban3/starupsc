@@ -52,3 +52,12 @@ body{font-size:17px;line-height:1.7}
 
 /* Highlight the Mains questions already included at the end of each article. */
 .mains-question-box{margin:30px 0;padding:22px 24px;background:#fff;border:1px solid #e4d6bd;border-left:4px solid var(--gold);border-radius:9px;box-shadow:0 8px 24px #14243a08}.reader-body .mains-question-box h2{margin:0 0 14px;font-size:21px;color:var(--navy)}.mains-question-box ol{margin:0;padding-left:22px}.mains-question-box li{padding:7px 0 7px 5px;color:#3c4859}.mains-question-box li+li{border-top:1px solid #f0ece5}
+
+/* Improved readability for full article pages. */
+.reader-body{font-size:17px;line-height:1.95}
+.reader-body p,.reader-body li,.reader-body td,.reader-body th{font-size:17px;line-height:1.85}
+.reader-body h2{font-size:26px;line-height:1.35;margin:36px 0 12px}
+.reader-body h3{font-size:20px;line-height:1.45;margin:24px 0 8px}
+.reader-body ul,.reader-body ol{padding-left:26px;margin:10px 0 20px}
+.reader-dek{font-size:19px;line-height:1.75}
+@media(max-width:700px){.reader-body{font-size:16px;line-height:1.85}.reader-body p,.reader-body li,.reader-body td,.reader-body th{font-size:16px;line-height:1.8}.reader-body h2{font-size:23px}.reader-body h3{font-size:19px}.reader-dek{font-size:17px}}
