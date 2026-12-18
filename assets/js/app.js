@@ -1,10 +1,13 @@
 (()=>{
 const articles=(window.STAR_ARTICLES||[]).filter(a=>a.status!=="draft"),mcqs=window.STAR_MCQS||[],mains=window.STAR_MAINS||[];
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const path=location.pathname.replace(/\/$/,"")||"/";
+const BASE="/starupsc";
+const rawPath=location.pathname.replace(/\/$/,"")||"/";
+const path=rawPath.startsWith(BASE)?(rawPath.slice(BASE.length)||"/"):rawPath;
 const nav=[["Home","/"],["Daily","/daily/"],["Monthly","/monthly/"],["GS Papers","/gs/"],["Prelims","/prelims/"],["Mains","/mains/"]];
 const articleUrl=id=>"/article/?id="+encodeURIComponent(id);
 function shell(content){$("#app").innerHTML='<div class="topline"></div><header class="header"><div class="head-inner"><a class="brand" href="/"><span class="brand-mark">S</span><span><span class="brand-name">STAR</span><span class="brand-tag">Study · Think · Analyse · Revise</span></span></a><nav class="nav">'+nav.map(([n,u])=>'<a class="'+((path===u.replace(/\/$/,"")||path==="/"&&u==="/")?"active":"")+'" href="'+u+'">'+n+'</a>').join("")+'</nav><div class="head-actions"><a class="search-btn" href="/search/">⌕ Search</a><button class="menu-btn" id="menu">Menu</button></div><nav class="mobile-nav" id="mobile">'+nav.map(([n,u])=>'<a href="'+u+'">'+n+'</a>').join("")+'</nav></div></header>'+content+'<footer class="footer"><div class="container footer-inner"><div><strong>STAR</strong><p>Study. Think. Analyse. Revise.</p></div><div><p>Independent learning resource for UPSC Civil Services preparation.</p><p>Built for clarity, consistency and better answer writing.</p></div></div></footer>';
+$("#app").innerHTML=$("#app").innerHTML.replace(/href="\/(?!\/)/g,'href="'+BASE+'/');
 $("#menu").onclick=()=>$("#mobile").classList.toggle("open");
 }
 function card(a){return '<a class="article-card" href="'+articleUrl(a.id)+'"><div class="meta"><span class="tag">'+esc(a.papers.join(" · "))+'</span><span>'+esc(a.date)+'</span><span>· '+a.readMins+' min read</span></div><h3>'+esc(a.title)+'</h3><p>'+esc(a.dek)+'</p><div class="card-foot"><span>'+esc(a.subject)+'</span><span>Read article →</span></div></a>'}
@@ -20,7 +23,7 @@ function mainsPage(){return pageHero("Answer writing","Mains practice","Build ba
 function search(){return pageHero("Find what matters","Search STAR","Search articles by topic, keyword or syllabus area.")+'<main class="container section"><div class="toolbar"><input id="query" class="search-input" placeholder="Try federalism, environment, ethics…"></div><div class="article-grid" id="results">'+articles.map(card).join("")+'</div></main>'}
 let content=path==="/daily"||path==="/daily/"?daily():path==="/monthly"||path==="/monthly/"?monthly():path==="/gs"||path==="/gs/"?gs():path==="/prelims"||path==="/prelims/"?prelims():path==="/mains"||path==="/mains/"?mainsPage():path==="/search"||path==="/search/"?search():path==="/article"||path==="/article/"?article():home();
 shell(content);
-if($("#paper"))$("#paper").onchange=e=>location.href="/gs/"+(e.target.value==="ALL"?"":"?paper="+e.target.value);
+if($("#paper"))$("#paper").onchange=e=>location.href=BASE+"/gs/"+(e.target.value==="ALL"?"":"?paper="+e.target.value);
 if($("#query"))$("#query").oninput=e=>{let q=e.target.value.toLowerCase();let list=articles.filter(a=>(a.title+" "+a.dek+" "+a.subject+" "+a.tags.join(" ")+" "+a.body).toLowerCase().includes(q));$("#results").innerHTML=list.length?list.map(card).join(""):'<div class="empty">No matching articles. Try a broader keyword.</div>'};
 document.querySelectorAll("[data-q]").forEach(box=>box.querySelectorAll(".option").forEach(btn=>btn.onclick=()=>{if(box.dataset.done)return;box.dataset.done="1";let q=mcqs[Number(box.dataset.q)],chosen=Number(btn.dataset.option);box.querySelectorAll(".option").forEach((b,i)=>{b.disabled=true;if(i===q.answer)b.classList.add("correct");else if(i===chosen)b.classList.add("wrong")});box.querySelector(".explanation").hidden=false}));
 document.querySelectorAll("[data-framework]").forEach(btn=>btn.onclick=()=>{let el=$("#framework-"+btn.dataset.framework);el.hidden=!el.hidden;btn.textContent=el.hidden?"View answer framework":"Hide answer framework"});
