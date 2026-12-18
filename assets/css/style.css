@@ -49,3 +49,6 @@ body{font-size:17px;line-height:1.7}
 .date-filter select,.filter-row select{min-width:220px;border:1px solid #dce2e9;background:#fff;padding:11px 14px;border-radius:7px;color:#34445a;font:inherit;font-size:15px}
 .month-group{padding:12px 0 24px}
 @media(max-width:700px){.date-filter,.filter-row{align-items:stretch;flex-direction:column;gap:7px}.date-filter select,.filter-row select{width:100%;min-width:0}}
+
+/* Highlight the Mains questions already included at the end of each article. */
+.mains-question-box{margin:30px 0;padding:22px 24px;background:#fff;border:1px solid #e4d6bd;border-left:4px solid var(--gold);border-radius:9px;box-shadow:0 8px 24px #14243a08}.reader-body .mains-question-box h2{margin:0 0 14px;font-size:21px;color:var(--navy)}.mains-question-box ol{margin:0;padding-left:22px}.mains-question-box li{padding:7px 0 7px 5px;color:#3c4859}.mains-question-box li+li{border-top:1px solid #f0ece5}
