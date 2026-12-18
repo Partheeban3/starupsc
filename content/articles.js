@@ -21,7 +21,7 @@ window.STAR_ARTICLES = [
     "readMins": 6,
     "featured": false,
     "sample": false,
-    "status": "draft",
+    "status": "published",
     "prelims": [
       "The India–EU FTA described in the article comprises 20 chapters.",
       "India–EU FTA negotiations restarted in 2022.",
